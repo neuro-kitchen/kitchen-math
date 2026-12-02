@@ -1,0 +1,37 @@
+[package]
+name = "kitchen-math"
+description = "The neuro-kitchen general math in CubeCL: statistics, linear algebra, clustering and FFT, on the device with host references"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+repository = "https://github.com/neuro-kitchen/kitchen-math"
+readme = "../README.md"
+
+# Moved from dsp-kitchen `dspk-ops` (0.0.14): core, math (stats), linalg, cluster, transform/fft,
+# spatial (sparse, whitening). Signal tools stay in the projects. Host statistics from garnish-ops `describe` and kitchen-table `summary`.
+
+[features]
+# No backend by default: `stats::host` and the errors build without CubeCL
+default = []
+# The device operations, without choosing a backend
+device = ["dep:cubecl", "dep:cubek-matmul", "dep:cubek-fft", "dep:cubek-std", "dep:num-complex", "dep:num-traits", "dep:tracing", "dep:web-time", "kitchen-compute/compute"]
+wgpu = ["device", "cubecl/wgpu", "kitchen-compute/wgpu"]
+cpu = ["device", "cubecl/cpu", "kitchen-compute/cpu"]
+cuda = ["device", "cubecl/cuda", "kitchen-compute/cuda"]
+hip = ["device", "cubecl/hip", "kitchen-compute/hip"]
+
+[dependencies]
+kitchen-compute.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+cubecl = { workspace = true, optional = true }
+cubek-matmul = { workspace = true, optional = true }
+cubek-fft = { workspace = true, optional = true }
+cubek-std = { workspace = true, optional = true }
+num-complex = { workspace = true, optional = true }
+num-traits = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+web-time = { workspace = true, optional = true }
