@@ -29,7 +29,7 @@ pub use emeans::{
     BatchLaw, EMeansInit, EMeansOptions, EMeansRecipe, EMeansResult, cluster_emeans, emeans_recipe, execute_emeans,
     execute_emeans_with_progress,
 };
-pub use gmm::{GmmClusterer, GmmCovarianceKind, GmmEStep, GmmResult, cluster_gmm_bic};
+pub use gmm::{GmmClusterer, GmmCovarianceKind, GmmEStep, GmmLoop, GmmResult, cluster_gmm_bic};
 pub use hdbscan::{
     DEFAULT_MIN_CLUSTER_SIZE, HdbscanOptions, cluster_hdbscan, cluster_hdbscan_progress_total, execute_hdbscan,
     execute_hdbscan_with_progress,
