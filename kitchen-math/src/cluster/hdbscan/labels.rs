@@ -1,7 +1,5 @@
 //! Labels from the spanning tree: the condensed tree, cluster stability and selection.
 
-use super::*;
-
 /// Step 3: labels from the minimum spanning tree `edges` (`(a, b, distance)`, `n − 1` of them).
 pub(super) fn labels_from_spanning_tree(
     n: usize,

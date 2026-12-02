@@ -237,7 +237,7 @@ pub fn close_centres_kernel<F: Float>(centres: &mut [F], close_sums: &[F], close
 /// Whether any of the `k` masses is below `tau ·` their mean (a cluster to revive): `out[0]` is
 /// 1 or 0. One unit, so revival reads one number when nothing needs it.
 #[cube(launch)]
-pub fn revival_needed_kernel<F: Float>(mass: &[F], out: &mut [u32], tau: F, k: u32) {
+pub fn revival_needed_kernel<F: Float + CubeElement + LaunchArg>(mass: &[F], out: &mut [u32], tau: F, k: u32) {
     if element_position() == 0 {
         let mut total = F::new(0.0f32);
         let mut c = 0u32;

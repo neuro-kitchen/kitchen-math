@@ -1,4 +1,4 @@
-use crate::base::compute::element_position;
+use crate::compute::element_position;
 use cubecl::prelude::*;
 
 /// Copies a strided `[batches, rows, cols]` view into a contiguous buffer: `output[(b · rows + r) ·

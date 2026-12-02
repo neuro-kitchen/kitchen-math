@@ -9,7 +9,7 @@ use cubecl::prelude::*;
 /// min_mass)`. One unit per component.
 #[cube(launch)]
 #[allow(clippy::too_many_arguments)]
-pub fn gmm_means_kernel<F: Float>(
+pub fn gmm_means_kernel<F: Float + CubeElement + LaunchArg>(
     sums: &[F],
     resp_sum: &[F],
     weights: &mut [F],
@@ -42,7 +42,7 @@ pub fn gmm_means_kernel<F: Float>(
 /// matrices live in the unit's local memory).
 #[cube(launch)]
 #[allow(clippy::too_many_arguments)]
-pub fn gmm_precision_kernel<F: Float>(
+pub fn gmm_precision_kernel<F: Float + CubeElement + LaunchArg>(
     scatter: &[F],
     resp_sum: &[F],
     mask_sum: &[F],
@@ -158,6 +158,7 @@ pub fn gmm_precision_kernel<F: Float>(
                 log_det += F::ln(v);
             }
         }
-        log_norms[c as usize] = F::ln(F::max(weights[c as usize], min_weight_log)) - F::new(0.5f32) * (ln_2pi_d + log_det);
+        log_norms[c as usize] =
+            F::ln(F::max(weights[c as usize], min_weight_log)) - F::new(0.5f32) * (ln_2pi_d + log_det);
     }
 }

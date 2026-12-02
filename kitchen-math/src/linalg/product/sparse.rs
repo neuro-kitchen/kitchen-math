@@ -176,15 +176,43 @@ impl DeviceSpatialMatrix {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::linalg::SurfaceLaplacian;
+
+    /// A 5-point Laplacian of a `rows × cols` grid: each node minus the mean of its neighbours.
+    fn grid_laplacian(rows: usize, cols: usize) -> Vec<f32> {
+        let n = rows * cols;
+        let mut m = vec![0.0f32; n * n];
+        for r in 0..rows {
+            for c in 0..cols {
+                let i = r * cols + c;
+                let mut nb = Vec::new();
+                if r > 0 {
+                    nb.push(i - cols);
+                }
+                if r + 1 < rows {
+                    nb.push(i + cols);
+                }
+                if c > 0 {
+                    nb.push(i - 1);
+                }
+                if c + 1 < cols {
+                    nb.push(i + 1);
+                }
+                m[i * n + i] = 1.0;
+                for &j in &nb {
+                    m[i * n + j] = -1.0 / nb.len() as f32;
+                }
+            }
+        }
+        m
+    }
 
     fn sparse_matches_dense(client: &Client) {
-        let lap = SurfaceLaplacian::from_grid_2d(4, 8);
+        let matrix = grid_laplacian(4, 8);
         let (channels, samples) = (32usize, 257usize);
         let x: Vec<f32> = (0..channels * samples).map(|i| ((i * 7919) % 211) as f32 - 100.0).collect();
         let input = buffer::upload(client, &x);
 
-        let op = DeviceSpatialMatrix::upload::<f32>(client, &lap.matrix, channels);
+        let op = DeviceSpatialMatrix::upload::<f32>(client, &matrix, channels);
         assert!(
             matches!(op, DeviceSpatialMatrix::Sparse { width: 5, .. }),
             "a 5-point Laplacian is stored as 5-wide rows"
@@ -193,7 +221,12 @@ mod tests {
         op.apply::<f32>(client, &input, &out, channels, samples);
         let got = buffer::download::<f32>(client, out);
 
-        let want = lap.apply_cpu(&x, channels, samples);
+        let want: Vec<f32> = (0..channels * samples)
+            .map(|j| {
+                let (r, t) = (j / samples, j % samples);
+                (0..channels).map(|c| matrix[r * channels + c] * x[c * samples + t]).sum()
+            })
+            .collect();
         for (g, w) in got.iter().zip(&want) {
             assert!((g - w).abs() < 1e-3, "{}: {g} vs {w}", client.name());
         }

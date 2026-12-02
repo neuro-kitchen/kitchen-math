@@ -24,8 +24,8 @@
 //! downloads its seeds once; per round one `u32` (moved nodes) comes back; at the end the cluster
 //! sizes and the `[c, c]` edge counts. Labels stay on the device.
 
-use crate::compute::LaunchGeometry;
 use crate::array::buffer;
+use crate::compute::LaunchGeometry;
 use crate::linalg::{MatrixView, matmul};
 use cubecl::prelude::*;
 use cubecl::server::Handle;
@@ -45,7 +45,7 @@ mod seeds;
 mod tests;
 
 pub use knn::*;
-pub use seeds::*;
+use seeds::*;
 
 /// Inner products computed per chunk of rows (`rows · m` values): bounds the scratch buffer.
 const MAX_CHUNK_DOTS: usize = 1 << 25;
@@ -169,7 +169,7 @@ pub fn execute_bipartite_clustering(
             zero_u32_kernel::launch(
                 client,
                 per_batch.cube_count.clone(),
-                per_batch.cube_dim.clone(),
+                per_batch.cube_dim,
                 BufferArg::from_raw_parts(changed.clone(), LOUVAIN_SYNC_BATCH),
                 rounds as u32,
             );
@@ -181,14 +181,14 @@ pub fn execute_bipartite_clustering(
                 zero_u32_kernel::launch(
                     client,
                     per_c.cube_count.clone(),
-                    per_c.cube_dim.clone(),
+                    per_c.cube_dim,
                     BufferArg::from_raw_parts(k_left.clone(), c),
                     c as u32,
                 );
                 count_values_kernel::launch(
                     client,
                     per_left.cube_count.clone(),
-                    per_left.cube_dim.clone(),
+                    per_left.cube_dim,
                     BufferArg::from_raw_parts(left.clone(), n),
                     BufferArg::from_raw_parts(k_left.clone(), c),
                     n as u32,
@@ -197,7 +197,7 @@ pub fn execute_bipartite_clustering(
                 right_counts_kernel::launch(
                     client,
                     per_edge.cube_count.clone(),
-                    per_edge.cube_dim.clone(),
+                    per_edge.cube_dim,
                     BufferArg::from_raw_parts(nb.clone(), edges_n),
                     BufferArg::from_raw_parts(left.clone(), n),
                     BufferArg::from_raw_parts(counts.clone(), m * c),
@@ -209,7 +209,7 @@ pub fn execute_bipartite_clustering(
                 right_assign_kernel::launch::<f32>(
                     client,
                     per_right.cube_count.clone(),
-                    per_right.cube_dim.clone(),
+                    per_right.cube_dim,
                     BufferArg::from_raw_parts(counts.clone(), m * c),
                     BufferArg::from_raw_parts(right_degree.clone(), m),
                     BufferArg::from_raw_parts(k_left.clone(), c),
@@ -221,14 +221,14 @@ pub fn execute_bipartite_clustering(
                 zero_u32_kernel::launch(
                     client,
                     per_c.cube_count.clone(),
-                    per_c.cube_dim.clone(),
+                    per_c.cube_dim,
                     BufferArg::from_raw_parts(k_right.clone(), c),
                     c as u32,
                 );
                 degree_sums_kernel::launch(
                     client,
                     per_right.cube_count.clone(),
-                    per_right.cube_dim.clone(),
+                    per_right.cube_dim,
                     BufferArg::from_raw_parts(right.clone(), m),
                     BufferArg::from_raw_parts(right_degree.clone(), m),
                     BufferArg::from_raw_parts(k_right.clone(), c),
@@ -238,7 +238,7 @@ pub fn execute_bipartite_clustering(
                 left_assign_kernel::launch::<f32>(
                     client,
                     per_left.cube_count.clone(),
-                    per_left.cube_dim.clone(),
+                    per_left.cube_dim,
                     BufferArg::from_raw_parts(nb.clone(), edges_n),
                     BufferArg::from_raw_parts(right.clone(), m),
                     BufferArg::from_raw_parts(k_right.clone(), c),

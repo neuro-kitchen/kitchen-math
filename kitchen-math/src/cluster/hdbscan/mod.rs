@@ -30,21 +30,21 @@
 
 use std::time::Instant;
 
+use crate::array::buffer;
 use crate::compute::LaunchGeometry;
 use crate::compute::bench::sync;
-use crate::array::buffer;
 use cubecl::prelude::*;
 
 use crate::cluster::kernels::hdbscan::{cheapest_edge_tile_kernel, knn_candidate_kernel, knn_tile_kernel};
 use crate::cluster::points::DevicePoints;
 
 mod labels;
-mod tree;
 #[cfg(test)]
 mod tests;
+mod tree;
 
-pub use labels::*;
-pub use tree::*;
+use labels::*;
+use tree::*;
 
 /// `(point, point, feature)` terms of the first launch of a pass; later launches are sized from
 /// the measured speed ([`TARGET_LAUNCH_SECONDS`]).

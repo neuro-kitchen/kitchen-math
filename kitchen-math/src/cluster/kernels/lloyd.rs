@@ -154,7 +154,7 @@ pub fn assign_sums_kernel<F: Float>(
 /// `out[0]`. One unit (a few thousand additions, cheaper than a read back).
 #[cube(launch)]
 #[allow(clippy::too_many_arguments)]
-pub fn weighted_draw_kernel<F: Float>(
+pub fn weighted_draw_kernel<F: Float + CubeElement + LaunchArg>(
     weights: &[F],
     block_sums: &[F],
     out: &mut [u32],
