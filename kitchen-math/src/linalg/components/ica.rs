@@ -1,8 +1,8 @@
 use cubecl::prelude::*;
 
-use crate::linalg::product::covariance::covariance_of_host;
-use crate::linalg::factor::eigen::{EigenOptions, symmetric_eigen};
 use crate::core::DeviceFloat;
+use crate::linalg::factor::eigen::{EigenOptions, symmetric_eigen};
+use crate::linalg::product::covariance::covariance_of_host;
 
 /// Floor of the eigenvalues the whitening divides by (flat or rank-deficient directions).
 pub const MIN_WHITENING_EIGENVALUE: f64 = 1e-8;

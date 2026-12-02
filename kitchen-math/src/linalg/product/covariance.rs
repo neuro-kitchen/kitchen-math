@@ -20,8 +20,8 @@ use cubecl::prelude::*;
 use cubecl::server::Handle;
 
 use super::kernels::{split_rows_kernel, sum_slices_kernel};
-use crate::linalg::product::matmul::{MatrixView, matmul};
 use crate::core::{DeviceFloat, Scratch, buffer, cast, reduce};
+use crate::linalg::product::matmul::{MatrixView, matmul};
 
 /// Samples each partial product adds before the partial products are summed.
 pub const COVARIANCE_SPLIT_SAMPLES: usize = 4096;

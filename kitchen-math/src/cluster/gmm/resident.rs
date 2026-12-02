@@ -83,17 +83,27 @@ pub(super) fn run(
                 break;
             }
         }
-        m_step(client, bufs, mask, mask_len, masked, kind, reg, ln_2pi_d, &MStep {
-            sums: &sums,
-            mask_sums: &mask_sums,
-            resp_sums: &resp_sums,
-            scatter: &scatter,
-            means: &means,
-            weights: &weights,
-            covariances: &covariances,
-            precisions: &precisions,
-            log_norms: &log_norms,
-        });
+        m_step(
+            client,
+            bufs,
+            mask,
+            mask_len,
+            masked,
+            kind,
+            reg,
+            ln_2pi_d,
+            &MStep {
+                sums: &sums,
+                mask_sums: &mask_sums,
+                resp_sums: &resp_sums,
+                scatter: &scatter,
+                means: &means,
+                weights: &weights,
+                covariances: &covariances,
+                precisions: &precisions,
+                log_norms: &log_norms,
+            },
+        );
     }
     Fitted {
         means: buffer::download_prefix::<f32>(client, means, k * d),

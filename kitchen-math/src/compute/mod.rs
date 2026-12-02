@@ -6,13 +6,13 @@ pub mod launch;
 pub mod limits;
 pub mod pointwise;
 
-pub use kitchen_compute::{bench, budget, pinning, tune};
 pub use kitchen_compute::{ComputeError, ComputeTarget, with_target};
 pub use kitchen_compute::{
     ComputeTask, browser_gpu_lost, exit_now, open_device, release_device_memory, shutdown_devices,
 };
 pub use kitchen_compute::{NEGATIVE_INFINITY_BITS, POSITIVE_INFINITY_BITS, negative_infinity, positive_infinity};
 pub use kitchen_compute::{PinnedChoices, pin_tuned_choices, tuned_choices_pinned};
+pub use kitchen_compute::{bench, budget, pinning, tune};
 pub use launch::{
     LaunchGeometry, RowShare, channel_position, element_position, row_position, row_share, sample_position,
 };

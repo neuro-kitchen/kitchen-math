@@ -20,6 +20,8 @@ crate::way! {
 pub const EIGEN_HOST_BELOW: usize = 0;
 
 impl EigenPlace {
+    // The threshold is 0 until measured, so the comparison is always false for now
+    #[allow(clippy::absurd_extreme_comparisons)]
     pub(crate) fn host(self, n: usize) -> bool {
         match self {
             Self::Auto => n < EIGEN_HOST_BELOW && crate::way::auto_allowed(),

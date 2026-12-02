@@ -34,15 +34,15 @@ pub use hdbscan::{
     DEFAULT_MIN_CLUSTER_SIZE, HdbscanOptions, cluster_hdbscan, cluster_hdbscan_progress_total, execute_hdbscan,
     execute_hdbscan_with_progress,
 };
+pub use host::Place;
 pub use kde_merge::{
     DEFAULT_DIP_THRESHOLD, DEFAULT_KDE_MIN_CLUSTER_SIZE, KdeMergeOptions, KdeMergeResult, cluster_kde_merge,
 };
+pub use kmeans::Rng;
 pub use kmeans::{
     KMeansOptions, KMeansResult, cluster_kmeans, execute_assign_with, execute_cluster_sums, execute_kmeans,
     execute_kmeans_with_progress,
 };
-pub use host::Place;
-pub use kmeans::Rng;
 pub use lloyd_resident::LloydLoop;
 pub use minibatch::{MiniBatchOptions, execute_minibatch_kmeans};
 pub use points::DevicePoints;

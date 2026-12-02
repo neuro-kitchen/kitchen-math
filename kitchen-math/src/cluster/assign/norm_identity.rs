@@ -3,9 +3,9 @@
 //! near-ties (`kmeans::tests::norm_identity_assignment_matches_the_direct_one`,
 //! `emeans::tests::norm_identity_batches_give_the_direct_run`).
 
-use crate::compute::LaunchGeometry;
-use crate::cluster::points::DevicePoints;
 use crate::array::buffer;
+use crate::cluster::points::DevicePoints;
+use crate::compute::LaunchGeometry;
 use cubecl::prelude::*;
 use cubecl::server::Handle;
 

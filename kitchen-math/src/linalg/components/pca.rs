@@ -1,7 +1,7 @@
-use crate::linalg::product::covariance::covariance_of_host;
-use crate::linalg::factor::eigen::{EigenOptions, symmetric_eigen};
-use crate::linalg::components::projection::DeviceProjection;
 use crate::core::DeviceFloat;
+use crate::linalg::components::projection::DeviceProjection;
+use crate::linalg::factor::eigen::{EigenOptions, symmetric_eigen};
+use crate::linalg::product::covariance::covariance_of_host;
 use cubecl::prelude::*;
 
 /// Fitted Principal Component Analysis model.

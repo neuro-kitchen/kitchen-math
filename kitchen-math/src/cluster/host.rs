@@ -23,6 +23,8 @@ pub const HOST_BELOW: usize = 0;
 
 impl Place {
     /// Whether to run on the host for this size.
+    // The threshold is 0 until measured, so the comparison is always false for now
+    #[allow(clippy::absurd_extreme_comparisons)]
     pub(crate) fn host(self, n: usize, k: usize, d: usize) -> bool {
         match self {
             Self::Auto => n * k * d < HOST_BELOW && crate::way::auto_allowed(),
@@ -121,8 +123,7 @@ pub fn lloyd_host(
                 new_centers[c * d..(c + 1) * d].copy_from_slice(&x[p * d..(p + 1) * d]);
             }
         }
-        let shift: f64 =
-            (0..k).map(|c| sq_dist(&centers[c * d..(c + 1) * d], &new_centers[c * d..(c + 1) * d])).sum();
+        let shift: f64 = (0..k).map(|c| sq_dist(&centers[c * d..(c + 1) * d], &new_centers[c * d..(c + 1) * d])).sum();
         centers = new_centers;
         if shift <= tol_abs {
             break;

@@ -31,8 +31,8 @@
 //! the masses) only when a cluster is revived. The result reads the labels, the centres and one
 //! sum (the inertia).
 
-use crate::compute::LaunchGeometry;
 use crate::array::buffer;
+use crate::compute::LaunchGeometry;
 use cubecl::prelude::*;
 use cubecl::server::Handle;
 
@@ -253,7 +253,7 @@ pub fn execute_emeans_with_progress(
                 options.assign,
             );
             t += 1;
-            if t % REVIVAL_EVERY == 0 {
+            if t.is_multiple_of(REVIVAL_EVERY) {
                 splits += run.revive(client, tau, &mut split_rng);
             }
             start += len;

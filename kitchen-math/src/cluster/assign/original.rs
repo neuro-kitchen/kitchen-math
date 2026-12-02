@@ -1,10 +1,10 @@
 //! The original assignment kernels: one unit per point, `‖x − c‖²` element by element for every
 //! centre. k-means and e-means' final pass use [`nearest`]; e-means' mini-batches [`batch_labels`].
 
-use crate::compute::LaunchGeometry;
 use crate::cluster::kernels::emeans::batch_nearest_kernel;
 use crate::cluster::kernels::points::nearest_centre_kernel;
 use crate::cluster::points::DevicePoints;
+use crate::compute::LaunchGeometry;
 use cubecl::prelude::*;
 use cubecl::server::Handle;
 

@@ -8,8 +8,8 @@ use cubecl::prelude::*;
 use cubecl::server::Handle;
 
 use super::kernels::center_rows_kernel;
-use crate::linalg::product::matmul::{MatrixView, matmul};
 use crate::core::{DeviceFloat, Scratch, buffer, cast_f32};
+use crate::linalg::product::matmul::{MatrixView, matmul};
 
 /// Projection weights `[channels, components]` and channel means on the device (from
 /// [`crate::linalg::PcaModel::to_device`] or [`crate::linalg::PpcaModel::to_device`]), reused across

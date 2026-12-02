@@ -36,7 +36,7 @@ pub(super) fn spanning_tree_labels(
                 knn_tile_kernel::launch::<f32>(
                     client,
                     geom.cube_count.clone(),
-                    geom.cube_dim.clone(),
+                    geom.cube_dim,
                     BufferArg::from_raw_parts(points.handle.clone(), d * n),
                     BufferArg::from_raw_parts(best_d.clone(), n * list),
                     BufferArg::from_raw_parts(best_j.clone(), n * list),
@@ -126,7 +126,7 @@ pub(super) fn spanning_tree_labels(
                         cheapest_edge_tile_kernel::launch::<f32>(
                             client,
                             geom_m.cube_count.clone(),
-                            geom_m.cube_dim.clone(),
+                            geom_m.cube_dim,
                             BufferArg::from_raw_parts(points.handle.clone(), d * n),
                             BufferArg::from_raw_parts(core.clone(), n),
                             BufferArg::from_raw_parts(components.clone(), n),

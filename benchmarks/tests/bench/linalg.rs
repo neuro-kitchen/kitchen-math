@@ -14,13 +14,21 @@ fn eigen_place() {
         let mut rows = Vec::new();
         for n in [4usize, 8, 16, 32, 64, 128, 256] {
             // A symmetric matrix with a spread spectrum
-            let a: Vec<f32> =
-                (0..n * n).map(|i| (i / n) as f32 * 0.01 + (i % n) as f32 * 0.01 + if i / n == i % n { (i / n) as f32 } else { 0.0 }).collect();
+            let a: Vec<f32> = (0..n * n)
+                .map(|i| {
+                    (i / n) as f32 * 0.01 + (i % n) as f32 * 0.01 + if i / n == i % n { (i / n) as f32 } else { 0.0 }
+                })
+                .collect();
             let m = Matrix::<f32>::upload(&client, &a, n, n).unwrap();
             for (place, name) in [(EigenPlace::Device, "device"), (EigenPlace::Host, "host")] {
                 let mut top = 0.0;
                 let ms = time_ms(&client, 5, || {
-                    top = eigen(&math, &m, EigenOptions::default(), place).unwrap().values.iter().cloned().fold(f64::MIN, f64::max);
+                    top = eigen(&math, &m, EigenOptions::default(), place)
+                        .unwrap()
+                        .values
+                        .iter()
+                        .cloned()
+                        .fold(f64::MIN, f64::max);
                 });
                 rows.push(Row { variant: name.into(), size: format!("n{n}"), ms, quality: top });
             }

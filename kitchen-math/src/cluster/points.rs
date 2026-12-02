@@ -1,8 +1,8 @@
 //! Point sets on the device for clustering ([`mod@super::hdbscan`], [`mod@super::kmeans`]): uploaded once,
 //! **feature-major** (`[d, n]`, see [`super::kernels::points`]), subsets gathered on the device.
 
-use crate::compute::LaunchGeometry;
 use crate::array::buffer;
+use crate::compute::LaunchGeometry;
 use cubecl::prelude::*;
 use cubecl::server::Handle;
 

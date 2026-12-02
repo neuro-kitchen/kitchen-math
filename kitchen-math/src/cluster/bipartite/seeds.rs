@@ -48,7 +48,7 @@ pub(super) fn kmeans_plus_plus_seeds_blocked(
         closest_update_chosen_kernel::launch::<f32>(
             client,
             per_point.cube_count.clone(),
-            per_point.cube_dim.clone(),
+            per_point.cube_dim,
             BufferArg::from_raw_parts(points.handle.clone(), d * n),
             BufferArg::from_raw_parts(closest.clone(), n),
             BufferArg::from_raw_parts(chosen, 1),
@@ -63,7 +63,7 @@ pub(super) fn kmeans_plus_plus_seeds_blocked(
             block_sums_kernel::launch::<f32>(
                 client,
                 per_block.cube_count.clone(),
-                per_block.cube_dim.clone(),
+                per_block.cube_dim,
                 BufferArg::from_raw_parts(closest.clone(), n),
                 BufferArg::from_raw_parts(sums.clone(), blocks),
                 n as u32,
@@ -73,7 +73,7 @@ pub(super) fn kmeans_plus_plus_seeds_blocked(
             draw_candidates_kernel::launch::<f32>(
                 client,
                 per_trial.cube_count.clone(),
-                per_trial.cube_dim.clone(),
+                per_trial.cube_dim,
                 BufferArg::from_raw_parts(closest.clone(), n),
                 BufferArg::from_raw_parts(sums.clone(), blocks),
                 BufferArg::from_raw_parts(uniforms.clone(), k * trials),
@@ -87,7 +87,7 @@ pub(super) fn kmeans_plus_plus_seeds_blocked(
             trial_potentials_kernel::launch::<f32>(
                 client,
                 per_cube.cube_count.clone(),
-                per_cube.cube_dim.clone(),
+                per_cube.cube_dim,
                 BufferArg::from_raw_parts(points.handle.clone(), d * n),
                 BufferArg::from_raw_parts(closest.clone(), n),
                 BufferArg::from_raw_parts(cand.clone(), trials),
@@ -101,7 +101,7 @@ pub(super) fn kmeans_plus_plus_seeds_blocked(
             pick_and_update_closest_kernel::launch::<f32>(
                 client,
                 per_point.cube_count.clone(),
-                per_point.cube_dim.clone(),
+                per_point.cube_dim,
                 BufferArg::from_raw_parts(points.handle.clone(), d * n),
                 BufferArg::from_raw_parts(closest.clone(), n),
                 BufferArg::from_raw_parts(partial.clone(), trials * cubes),

@@ -25,8 +25,8 @@ use super::kernels::eigen::{
     jacobi_cols_kernel, jacobi_offdiag_ratio_kernel, jacobi_rotations_kernel, jacobi_rows_kernel, jacobi_shared_kernel,
 };
 
-use crate::core::{DeviceFloat, buffer, cast, to_f64};
 use crate::core::execute_scaling;
+use crate::core::{DeviceFloat, buffer, cast, to_f64};
 
 /// Default cap on sweeps (cyclic Jacobi converges quadratically; well-conditioned matrices need
 /// fewer than ten).
@@ -164,7 +164,7 @@ fn run_shared<F: DeviceFloat>(
         jacobi_shared_kernel::launch::<F>(
             client,
             geom.cube_count,
-            geom.cube_dim.clone(),
+            geom.cube_dim,
             BufferArg::from_raw_parts(a.clone(), batch * n * n),
             BufferArg::from_raw_parts(v.clone(), batch * n * n),
             batch as u32,
@@ -204,7 +204,7 @@ fn run_global<F: DeviceFloat>(
             jacobi_offdiag_ratio_kernel::launch::<F>(
                 client,
                 per_matrix.cube_count.clone(),
-                per_matrix.cube_dim.clone(),
+                per_matrix.cube_dim,
                 BufferArg::from_raw_parts(a.clone(), len),
                 BufferArg::from_raw_parts(ratio.clone(), batch),
                 batch as u32,
@@ -222,7 +222,7 @@ fn run_global<F: DeviceFloat>(
                 jacobi_rotations_kernel::launch::<F>(
                     client,
                     pairs.cube_count.clone(),
-                    pairs.cube_dim.clone(),
+                    pairs.cube_dim,
                     BufferArg::from_raw_parts(a.clone(), len),
                     BufferArg::from_raw_parts(partner.clone(), batch * n),
                     BufferArg::from_raw_parts(coef_self.clone(), batch * n),
@@ -236,7 +236,7 @@ fn run_global<F: DeviceFloat>(
                 jacobi_rows_kernel::launch::<F>(
                     client,
                     elems.cube_count.clone(),
-                    elems.cube_dim.clone(),
+                    elems.cube_dim,
                     BufferArg::from_raw_parts(a.clone(), len),
                     BufferArg::from_raw_parts(partner.clone(), batch * n),
                     BufferArg::from_raw_parts(coef_self.clone(), batch * n),
@@ -248,7 +248,7 @@ fn run_global<F: DeviceFloat>(
                 jacobi_cols_kernel::launch::<F>(
                     client,
                     elems.cube_count.clone(),
-                    elems.cube_dim.clone(),
+                    elems.cube_dim,
                     BufferArg::from_raw_parts(a_tmp.clone(), len),
                     BufferArg::from_raw_parts(v.clone(), len),
                     BufferArg::from_raw_parts(partner.clone(), batch * n),

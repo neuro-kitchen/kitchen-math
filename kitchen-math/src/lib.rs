@@ -15,6 +15,10 @@
 //! Everything but [`error`] and [`stats::host`] needs the `device` feature (or a backend:
 //! `wgpu`, `cuda`, `hip`, `cpu`).
 
+// `!(x > 0.0)` is deliberate: it is also true for NaN. Numerical loops index several arrays by the
+// same counter, as the formulas are written.
+#![allow(clippy::neg_cmp_op_on_partial_ord, clippy::needless_range_loop)]
+
 #[cfg(all(test, feature = "device"))]
 #[macro_use]
 mod test_support;

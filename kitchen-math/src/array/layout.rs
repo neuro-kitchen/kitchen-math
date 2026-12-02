@@ -119,25 +119,6 @@ pub fn transpose_strided<F: DeviceFloat>(
     cubecl::std::tensor::copy_into(client, input, output, F::elem_type_native());
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn gathers_channels_in_the_given_order(client: &Client) {
-        let (channels, samples) = (4usize, 1000usize);
-        let data: Vec<f32> = (0..channels * samples).map(|i| i as f32).collect();
-        let input = buffer::upload(client, &data);
-        // Reordered, one left out, one repeated
-        let order = [3usize, 0, 3];
-        let output = buffer::empty::<f32>(client, order.len() * samples);
-        execute_gather_channels::<f32>(client, &input, &output, channels, samples, &order);
-        let got = buffer::download::<f32>(client, output);
-        let expected: Vec<f32> = order.iter().flat_map(|&c| data[c * samples..(c + 1) * samples].to_vec()).collect();
-        assert_eq!(&got[..expected.len()], &expected[..]);
-    }
-    runtime_test!(gather_channels_follows_the_order, gathers_channels_in_the_given_order);
-}
-
 /// Samples `offset .. offset + len` of each of `rows` rows (`in_row_len` long, channel-major) of
 /// `input`, into `output` as a compact `[rows, len]` buffer: part of a block, on the device, with
 /// no alignment rule on `offset` (a kernel argument, not a buffer offset).
@@ -202,4 +183,23 @@ pub fn gather_points(
         );
     }
     buffer::download::<f32>(client, out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn gathers_channels_in_the_given_order(client: &Client) {
+        let (channels, samples) = (4usize, 1000usize);
+        let data: Vec<f32> = (0..channels * samples).map(|i| i as f32).collect();
+        let input = buffer::upload(client, &data);
+        // Reordered, one left out, one repeated
+        let order = [3usize, 0, 3];
+        let output = buffer::empty::<f32>(client, order.len() * samples);
+        execute_gather_channels::<f32>(client, &input, &output, channels, samples, &order);
+        let got = buffer::download::<f32>(client, output);
+        let expected: Vec<f32> = order.iter().flat_map(|&c| data[c * samples..(c + 1) * samples].to_vec()).collect();
+        assert_eq!(&got[..expected.len()], &expected[..]);
+    }
+    runtime_test!(gather_channels_follows_the_order, gathers_channels_in_the_given_order);
 }

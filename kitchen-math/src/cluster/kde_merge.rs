@@ -272,10 +272,10 @@ fn compact_labels(labels: &mut [i32]) {
     unique.sort_unstable();
     unique.dedup();
     for l in labels.iter_mut() {
-        if *l >= 0 {
-            if let Ok(pos) = unique.binary_search(l) {
-                *l = pos as i32;
-            }
+        if *l >= 0
+            && let Ok(pos) = unique.binary_search(l)
+        {
+            *l = pos as i32;
         }
     }
 }

@@ -65,13 +65,25 @@ fn check_data(len: usize, channels: usize, samples: usize, components: usize) ->
 }
 
 /// PCA of host data `[channels, samples]` keeping `components`.
-pub fn pca<F: DeviceFloat>(math: &Math, data: &[f32], channels: usize, samples: usize, components: usize) -> MathResult<PcaModel> {
+pub fn pca<F: DeviceFloat>(
+    math: &Math,
+    data: &[f32],
+    channels: usize,
+    samples: usize,
+    components: usize,
+) -> MathResult<PcaModel> {
     check_data(data.len(), channels, samples, components)?;
     Ok(PcaModel::fit::<F>(math.client(), data, channels, samples, components))
 }
 
 /// Probabilistic PCA of host data `[channels, samples]` keeping `components`.
-pub fn ppca<F: DeviceFloat>(math: &Math, data: &[f32], channels: usize, samples: usize, components: usize) -> MathResult<PpcaModel> {
+pub fn ppca<F: DeviceFloat>(
+    math: &Math,
+    data: &[f32],
+    channels: usize,
+    samples: usize,
+    components: usize,
+) -> MathResult<PpcaModel> {
     check_data(data.len(), channels, samples, components)?;
     Ok(PpcaModel::fit::<F>(math.client(), data, channels, samples, components))
 }

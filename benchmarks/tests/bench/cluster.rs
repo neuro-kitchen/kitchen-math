@@ -57,7 +57,12 @@ fn small() {
                 let options = KMeansOptions { n_init: 3, place, ..Default::default() };
                 let mut inertia = 0.0;
                 let ms = time_ms(&client, 3, || inertia = cluster_kmeans(&client, &x, n, d, k, &options).inertia);
-                rows.push(Row { variant: name.into(), size: format!("n{n} d{d} k{k} nkd{}", n * k * d), ms, quality: inertia });
+                rows.push(Row {
+                    variant: name.into(),
+                    size: format!("n{n} d{d} k{k} nkd{}", n * k * d),
+                    ms,
+                    quality: inertia,
+                });
             }
         }
         write("small", target, &rows);

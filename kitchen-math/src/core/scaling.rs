@@ -6,7 +6,14 @@ use super::kernels::scale_samples_kernel;
 use crate::core::DeviceFloat;
 
 /// `output = input · scale + offset` over `len` values (any shape: element-wise).
-pub fn execute_scaling<F: DeviceFloat>(client: &Client, input: &Handle, output: &Handle, len: usize, scale: F, offset: F) {
+pub fn execute_scaling<F: DeviceFloat>(
+    client: &Client,
+    input: &Handle,
+    output: &Handle,
+    len: usize,
+    scale: F,
+    offset: F,
+) {
     let geom = LaunchGeometry::elementwise(client, len);
     unsafe {
         scale_samples_kernel::launch::<F>(

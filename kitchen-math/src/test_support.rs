@@ -16,7 +16,10 @@ macro_rules! runtime_test {
                 }
             }
             let targets = crate::compute::ComputeTarget::for_tests();
-            assert!(!targets.is_empty(), "no CubeCL runtime to test (compiled in and allowed by KITCHEN_TEST_BACKENDS)");
+            assert!(
+                !targets.is_empty(),
+                "no CubeCL runtime to test (compiled in and allowed by KITCHEN_TEST_BACKENDS)"
+            );
             for target in targets {
                 target.run(Task).expect("compiled-in runtime");
             }
@@ -27,7 +30,13 @@ macro_rules! runtime_test {
 /// Asserts that device results `got` match host references `want` element by element:
 /// `|g − w| ≤ atol + rtol · |w|`, naming the first element that does not (and `what`).
 #[allow(dead_code)]
-pub(crate) fn assert_close<G: Copy + Into<f64>, W: Copy + Into<f64>>(got: &[G], want: &[W], rtol: f64, atol: f64, what: &str) {
+pub(crate) fn assert_close<G: Copy + Into<f64>, W: Copy + Into<f64>>(
+    got: &[G],
+    want: &[W],
+    rtol: f64,
+    atol: f64,
+    what: &str,
+) {
     assert_eq!(got.len(), want.len(), "{what}: {} values, expected {}", got.len(), want.len());
     for (i, (&g, &w)) in got.iter().zip(want).enumerate() {
         let (g, w): (f64, f64) = (g.into(), w.into());

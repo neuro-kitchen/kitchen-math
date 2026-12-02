@@ -136,11 +136,8 @@ fn pruning_is_exact() {
             x.copy_within(row - d..row, row);
             continue;
         }
-        let (k, spread, amp) = if i % 23 == 0 {
-            (0, 6.0, 0.0)
-        } else {
-            (i % 9, 0.1 + 0.08 * (i % 9) as f32, 1.0 + 0.3 * (i % 9) as f32)
-        };
+        let (k, spread, amp) =
+            if i % 23 == 0 { (0, 6.0, 0.0) } else { (i % 9, 0.1 + 0.08 * (i % 9) as f32, 1.0 + 0.3 * (i % 9) as f32) };
         for t in 0..d {
             let tau = (t as f32 - 20.0 - k as f32) / (2.0 + k as f32 * 0.5);
             x[row + t] = -amp * (-tau * tau).exp() + spread * uniform();
@@ -181,11 +178,7 @@ fn device_matches_host_reference() {
     // may end up in a cluster in one tree and noise in the other. Every other point must agree.
     let tied = |p: usize| {
         let dist = |a: usize, b: usize| {
-            x[a * d..(a + 1) * d]
-                .iter()
-                .zip(&x[b * d..(b + 1) * d])
-                .map(|(u, v)| ((u - v) as f64).powi(2))
-                .sum::<f64>()
+            x[a * d..(a + 1) * d].iter().zip(&x[b * d..(b + 1) * d]).map(|(u, v)| ((u - v) as f64).powi(2)).sum::<f64>()
         };
         let core = |a: usize| {
             let mut ds: Vec<f64> = (0..n).map(|b| dist(a, b)).collect();

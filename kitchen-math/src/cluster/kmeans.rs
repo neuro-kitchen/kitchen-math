@@ -63,8 +63,8 @@ use cubecl::prelude::*;
 use cubecl::server::Handle;
 
 use super::assign::{Assign, norm_identity, original};
-use super::kernels::points::{closest_update_kernel, cluster_sums_kernel};
 use super::host::{Place, kmeans_host};
+use super::kernels::points::{closest_update_kernel, cluster_sums_kernel};
 use super::lloyd_resident::{LloydLoop, lloyd_resident};
 use super::points::{DevicePoints, SUM_BLOCK, block_sums, device_sum};
 use super::seeding::{Seeding, kmeans_plus_plus_device};

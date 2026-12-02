@@ -119,7 +119,7 @@ impl MatrixView {
     /// multiple of their offset alignment (`min_storage_buffer_offset_alignment` on wgpu).
     pub fn is_aligned<F: DeviceFloat>(&self, client: &Client) -> bool {
         let alignment = client.properties().memory.alignment.max(1);
-        (self.offset * size_of::<F>()) as u64 % alignment == 0
+        ((self.offset * size_of::<F>()) as u64).is_multiple_of(alignment)
     }
 
     /// This view if it can bind as it is, else a contiguous copy of it (one gather pass). Build

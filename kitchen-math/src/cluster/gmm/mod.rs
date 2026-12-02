@@ -244,7 +244,7 @@ impl GmmClusterer {
         let mut best: Option<GmmResult> = None;
         for k in k_lo..=k_hi {
             let candidate = self.fit_k(client, features, num_spikes, num_features, k, feature_mask);
-            if best.as_ref().map_or(true, |b| candidate.bic < b.bic) {
+            if best.as_ref().is_none_or(|b| candidate.bic < b.bic) {
                 best = Some(candidate);
             }
         }

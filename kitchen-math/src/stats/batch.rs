@@ -26,7 +26,10 @@ where
     for batch in batches {
         let batch = batch.as_ref();
         if cols == 0 || batch.len() % cols != 0 {
-            return Err(MathError::ShapeMismatch { expected: vec![batch.len() / cols.max(1), cols], actual: vec![batch.len()] });
+            return Err(MathError::ShapeMismatch {
+                expected: vec![batch.len() / cols.max(1), cols],
+                actual: vec![batch.len()],
+            });
         }
         let rows = batch.len() / cols;
         if rows == 0 {
@@ -72,7 +75,8 @@ mod tests {
     fn batches_give_the_whole(client: &Client) {
         let math = Math::new(client.clone());
         let (rows, cols) = (1000usize, 3usize);
-        let x: Vec<f32> = (0..rows * cols).map(|i| ((i * 7919 % 1009) as f32) / 10.0 + (i % cols) as f32 * 100.0).collect();
+        let x: Vec<f32> =
+            (0..rows * cols).map(|i| ((i * 7919 % 1009) as f32) / 10.0 + (i % cols) as f32 * 100.0).collect();
         let whole = column_moments(&math, [x.as_slice()], cols).unwrap();
         let parts = column_moments(&math, x.chunks(cols * 137), cols).unwrap();
         assert_eq!(parts.count(), rows as u64);

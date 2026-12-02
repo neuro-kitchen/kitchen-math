@@ -34,11 +34,11 @@ use crate::compute::LaunchGeometry;
 use cubecl::prelude::*;
 use cubecl::server::Handle;
 
-use crate::linalg::factor::eigen::{EigenOptions, SymmetricEigen, symmetric_eigen};
 use super::kernels::{add_assign_kernel, centre_columns_kernel, gather_rows_kernel};
-use crate::linalg::product::matmul::{MatrixView, matmul};
-use crate::linalg::factor::tridiagonal::symmetric_eigen_cpu;
 use crate::array::buffer;
+use crate::linalg::factor::eigen::{EigenOptions, SymmetricEigen, symmetric_eigen};
+use crate::linalg::factor::tridiagonal::symmetric_eigen_cpu;
+use crate::linalg::product::matmul::{MatrixView, matmul};
 
 /// Matrices up to this size are eigendecomposed on the host ([`symmetric_eigen_cpu`], `f64`): the
 /// device Jacobi solver's launches cost more than the arithmetic there.
@@ -64,7 +64,7 @@ pub struct HostRows<'a> {
 
 impl RowSource for HostRows<'_> {
     fn rows(&self) -> usize {
-        if self.dim == 0 { 0 } else { self.data.len() / self.dim }
+        self.data.len().checked_div(self.dim).unwrap_or(0)
     }
     fn dim(&self) -> usize {
         self.dim

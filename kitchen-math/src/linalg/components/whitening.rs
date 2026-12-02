@@ -36,7 +36,13 @@ impl SpatialWhitening {
     ///
     /// Regularization `epsilon` (at least [`MIN_WHITENING_EPSILON`]) prevents blow-up on rank-deficient
     /// or flat channels.
-    pub fn fit_zca<F: DeviceFloat>(client: &Client, data: &[f32], channels: usize, samples: usize, epsilon: f32) -> Self {
+    pub fn fit_zca<F: DeviceFloat>(
+        client: &Client,
+        data: &[f32],
+        channels: usize,
+        samples: usize,
+        epsilon: f32,
+    ) -> Self {
         assert!(channels > 0 && samples > 0);
         let (cov, _) = covariance_of_host::<F>(client, data, channels, samples);
         let eig = symmetric_eigen::<F>(client, &cov, channels, EigenOptions::default());

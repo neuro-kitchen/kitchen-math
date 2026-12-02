@@ -1,7 +1,7 @@
 use super::*;
 
-use crate::compute::{ComputeTarget, ComputeTask};
 use crate::cluster::kmeans::{KMeansOptions, cluster_kmeans};
+use crate::compute::{ComputeTarget, ComputeTask};
 
 /// e-means through the norm identity (`d = 32`, `k = 128`, where `Auto` picks it: mini-batches
 /// at any offset) reaches the original's inertia within rounding.
@@ -58,9 +58,7 @@ fn emeans_host(x: &[f32], n: usize, d: usize, k: usize, options: &EMeansOptions)
                 let i = shuffle.index(j as u32, n as u32) as usize;
                 let xi = &x[i * d..(i + 1) * d];
                 let c = (0..k)
-                    .map(|c| {
-                        (c, xi.iter().zip(&c32[c * d..(c + 1) * d]).map(|(a, b)| (a - b) * (a - b)).sum::<f32>())
-                    })
+                    .map(|c| (c, xi.iter().zip(&c32[c * d..(c + 1) * d]).map(|(a, b)| (a - b) * (a - b)).sum::<f32>()))
                     .fold((0, f32::MAX), |b, c| if c.1 < b.1 { c } else { b })
                     .0;
                 counts[c] += 1;

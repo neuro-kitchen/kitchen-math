@@ -3,7 +3,6 @@
 //! not written and read back between two launches. Same labels and sums as [`super::original`]
 //! followed by `cluster_sums_kernel` (the same order of additions).
 
-use crate::array::buffer;
 use crate::cluster::kernels::lloyd::assign_sums_kernel;
 use crate::cluster::points::DevicePoints;
 use crate::compute::LaunchGeometry;
@@ -66,6 +65,7 @@ pub(crate) fn assign_and_sum(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::array::buffer;
     use crate::cluster::assign::original;
     use crate::cluster::kmeans::execute_cluster_sums_split;
 

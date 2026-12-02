@@ -114,15 +114,11 @@ fn separated_blobs_are_not_mixed() {
     assert!(res.n_clusters >= b, "{} clusters for {b} blobs", res.n_clusters);
     assert!(labels.iter().all(|&l| (l as usize) < res.n_clusters));
     for c in 0..res.n_clusters as u32 {
-        let blobs_in: std::collections::BTreeSet<usize> =
-            (0..n).filter(|&i| labels[i] == c).map(|i| i / per).collect();
+        let blobs_in: std::collections::BTreeSet<usize> = (0..n).filter(|&i| labels[i] == c).map(|i| i / per).collect();
         assert!(blobs_in.len() <= 1, "cluster {c} mixes blobs {blobs_in:?}");
     }
     // Every edge is counted at most once (edges into a right node whose cluster lost all its
     // left nodes in the last round are dropped)
     let total: u64 = res.edges.iter().map(|&e| e as u64).sum();
-    assert!(
-        total <= (n * opts.neighbours) as u64 && total * 10 >= (n * opts.neighbours * 9) as u64,
-        "{total} edges"
-    );
+    assert!(total <= (n * opts.neighbours) as u64 && total * 10 >= (n * opts.neighbours * 9) as u64, "{total} edges");
 }

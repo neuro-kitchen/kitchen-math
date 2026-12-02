@@ -4,8 +4,8 @@
 //! [`gmm_e_step_whitened_kernel`] takes the norms and the responsibilities. Same fit as the
 //! original within rounding (`tests::whitened_e_step_gives_the_direct_fit`).
 
-use crate::compute::LaunchGeometry;
 use crate::array::buffer;
+use crate::compute::LaunchGeometry;
 use crate::linalg::{MatrixView, cholesky, matmul};
 use cubecl::prelude::*;
 

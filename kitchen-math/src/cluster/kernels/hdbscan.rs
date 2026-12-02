@@ -121,13 +121,11 @@ pub fn knn_candidate_kernel<F: Float>(
         for s in 0..within {
             let j = best_j[(i * list + s) as usize];
             let dj = best_d[(i * list + s) as usize];
-            if j < n && j != i && dj <= core_i {
-                if component[j as usize] != ci {
-                    let w = F::max(core_i, core[j as usize]);
-                    if w < bw || (w == bw && j < bj) {
-                        bw = w;
-                        bj = j;
-                    }
+            if j < n && j != i && dj <= core_i && component[j as usize] != ci {
+                let w = F::max(core_i, core[j as usize]);
+                if w < bw || (w == bw && j < bj) {
+                    bw = w;
+                    bj = j;
                 }
             }
         }

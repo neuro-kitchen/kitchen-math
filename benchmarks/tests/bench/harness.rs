@@ -3,8 +3,8 @@
 use std::time::Duration;
 
 use kitchen_compute::ComputeTarget;
-use kitchen_math::compute::bench::time_device;
 use kitchen_compute::cubecl::prelude::Client;
+use kitchen_math::compute::bench::time_device;
 use serde::Serialize;
 
 /// One measured variant at one size.
