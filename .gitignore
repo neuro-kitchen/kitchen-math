@@ -27,6 +27,7 @@ data/
 *.ndpi
 playground/output/
 benchmarks/*/results/
+!benchmarks/results/
 
 # Secrets and credentials
 .env

@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = [
+    # The general math every neuro-kitchen library shares
+    "kitchen-math",
+    # Timings that decide each selector's Auto (not published)
+    "benchmarks",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.95"
+authors = ["jesusdpa1"]
+license = "MIT OR Apache-2.0"
+publish = true
+
+[workspace.dependencies]
+# CubeCL comes through kitchen-compute's pin (one CubeCL in a program); cubek is CubeCL's kernels
+cubecl = { version = "0.11.4", default-features = false, features = ["std", "stdlib", "persistence"] }
+cubek-matmul = "0.3.1"
+cubek-fft = "0.3.1"
+cubek-std = "0.3.1"
+kitchen-compute = { git = "https://github.com/neuro-kitchen/kitchen-compute", tag = "v0.0.2", version = "0.0.2", default-features = false }
+num-complex = "0.4.6"
+num-traits = "0.2.19"
+serde = { version = "1.0.229", features = ["derive"] }
+thiserror = "2.0.21"
+tracing = "0.1.44"
+web-time = "1.1.0"
