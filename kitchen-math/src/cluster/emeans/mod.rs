@@ -97,9 +97,11 @@ pub enum BatchLaw {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum EMeansInit {
     /// `k` distinct points drawn at random (the paper's choice).
-    #[default]
     Random,
-    /// Greedy k-means++, as [`super::kmeans`] (slower; slightly better in the paper).
+    /// Greedy k-means++, as [`super::kmeans`]. The default: on well separated clusters random
+    /// starts left up to 3 times the inertia (measured on cuda, 2026-12-02); it takes 1.1 to 3.5
+    /// times as long.
+    #[default]
     PlusPlus,
 }
 
@@ -131,7 +133,7 @@ impl Default for EMeansOptions {
             alpha0: None,
             batch_law: BatchLaw::Auto,
             revival: None,
-            init: EMeansInit::Random,
+            init: EMeansInit::default(),
             seed: 0,
             assign: Assign::Auto,
             seeding: Seeding::Auto,

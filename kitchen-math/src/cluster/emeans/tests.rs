@@ -201,7 +201,8 @@ fn device_matches_host_reference() {
     // Several batches per epoch and revivals (d > 2)
     let (n, d, k) = (5000usize, 6usize, 8usize);
     let x = blobs(n, d, k, 0x2545_f491);
-    let options = EMeansOptions { epochs: 3.0, batch_size: Some(512), seed: 5, ..Default::default() };
+    let options =
+        EMeansOptions { epochs: 3.0, init: EMeansInit::Random, batch_size: Some(512), seed: 5, ..Default::default() };
     let (_, want_labels, want_inertia) = emeans_host(&x, n, d, k, &options);
     let got = target.run(Fit(x, n, d, k, options)).expect("target run");
     assert!(
@@ -232,7 +233,13 @@ fn many_clusters_as_well_as_lloyd() {
         })
         .collect();
     let e = target
-        .run(Fit(x.clone(), n, d, k, EMeansOptions { epochs: 3.0, seed: 1, ..Default::default() }))
+        .run(Fit(
+            x.clone(),
+            n,
+            d,
+            k,
+            EMeansOptions { epochs: 3.0, init: EMeansInit::Random, seed: 1, ..Default::default() },
+        ))
         .expect("target run");
     let l = target.run(Lloyd(x, n, d, k)).expect("target run");
     assert!(e.kmeans.inertia <= 1.02 * l.inertia, "e-means {} vs Lloyd {}", e.kmeans.inertia, l.inertia);

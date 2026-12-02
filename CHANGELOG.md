@@ -16,6 +16,7 @@
   and a device-versus-host test helper.
 
 ### Changed
+- e-means starts from k-means++ by default (`EMeansInit::PlusPlus`; was random points).
 - e-means reads the masses only when a cluster needs reviving (same results); PCA's streamed
   column means are read back once; e-means, HDBSCAN and bipartite split into folders;
   `stats::stats` is `stats::noise`; `DspFloat` is `DeviceFloat`, `OpsError` is `MathError`.
