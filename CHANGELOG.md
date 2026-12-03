@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.0.1] - unreleased
+## [0.0.1] - 2026-12-02
 
 ### Added
 - Statistics, linear algebra, clustering and FFT moved from dsp-kitchen's `dspk-ops` 0.0.14 (linalg
