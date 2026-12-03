@@ -1,0 +1,22 @@
+# Changelog
+
+## [0.0.1] - 2026-12-02
+
+### Added
+- Statistics, linear algebra, clustering and FFT moved from dsp-kitchen's `dspk-ops` 0.0.14 (linalg
+  grouped into product, factor, components); host statistics from garnish and kitchen-table.
+- `Matrix<F>` (a device matrix with its shape), the `Math` context (scratch pool, progress, memory
+  budget), the `way!` selector convention, and an API of checked functions returning results
+  (`cluster::kmeans`, `linalg::product`, `linalg::covariance_of`, `stats::row_moments`, …).
+- Variants, each a labelled choice whose `Auto` keeps the original until measured
+  (`benchmarks/`): device-resident Lloyd loop (`LloydLoop`), assignment fused with the cluster
+  sums, k-means++ draws on the device (`Seeding`), device-resident GMM EM (`GmmLoop`), host
+  k-means and eigendecomposition for small problems (`Place`, `EigenPlace`).
+- Mini-batch k-means; batched column moments and histograms (`stats::batch`); `host` modules
+  and a device-versus-host test helper.
+
+### Changed
+- e-means starts from k-means++ by default (`EMeansInit::PlusPlus`; was random points).
+- e-means reads the masses only when a cluster needs reviving (same results); PCA's streamed
+  column means are read back once; e-means, HDBSCAN and bipartite split into folders;
+  `stats::stats` is `stats::noise`; `DspFloat` is `DeviceFloat`, `OpsError` is `MathError`.

@@ -1,0 +1,25 @@
+[package]
+name = "kitchen-math-benchmarks"
+description = "Timings that decide each selector's Auto: every variant on cuda and wgpu, with its quality"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# No backend by default: CI builds the workspace without one; run with `--features cuda,wgpu`
+default = []
+wgpu = ["kitchen-math/wgpu"]
+cuda = ["kitchen-math/cuda"]
+cpu = ["kitchen-math/cpu"]
+
+[dependencies]
+kitchen-math = { path = "../kitchen-math" }
+kitchen-compute.workspace = true
+serde.workspace = true
+serde_json = "1.0.154"
+
+[[test]]
+name = "bench"
+path = "tests/bench/main.rs"

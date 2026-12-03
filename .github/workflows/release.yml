@@ -1,0 +1,111 @@
+# Release on a version tag (v0.0.2, ...), as kitchen does: check the tag against the workspace
+# version, the CHANGELOG.md section and the package, then publish to crates.io through trusted
+# publishing (no stored token). The publish job runs in the GitHub environment `crates-io`, which
+# only accepts `v*` tags and waits for a required reviewer's approval; crates.io only accepts
+# tokens from this workflow and environment. Then the GitHub release of the tag, with this
+# version's CHANGELOG.md section as its notes.
+#
+# The first version of a crate cannot be created by trusted publishing: the publish job skips it
+# with a warning; publish it once by hand from the tag (`cargo publish -p kitchen-math`), then
+# add its trusted publisher on crates.io (this repository, workflow release.yml, environment
+# crates-io) and re-run the failed jobs if the release was not made.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Check version and package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Tag matches the workspace version
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "kitchen-math") | .version')
+          test "v${version}" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != workspace version ${version}"; exit 1; }
+      - name: CHANGELOG.md has this version's section
+        run: grep -q "^## \[${GITHUB_REF_NAME#v}\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for ${GITHUB_REF_NAME#v}"; exit 1; }
+      - name: Package and verify
+        run: cargo publish --dry-run --locked --workspace
+      # Nothing is published with a known vulnerability, a yanked crate or a licence not allowed
+      - uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
+        with:
+          command: check
+
+  publish-crates:
+    name: Publish to crates.io
+    needs: check
+    runs-on: ubuntu-latest
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write # exchanged for a short-lived crates.io token
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # A version already on crates.io is skipped, so "Re-run failed jobs" finishes a partial
+      # publish; a crate new to crates.io is skipped with a warning (published by hand, see above).
+      - name: Is there anything to publish
+        id: plan
+        run: |
+          agent="kitchen-math-release (github.com/neuro-kitchen/kitchen-math)"
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "kitchen-math") | .version')
+          if curl -sf -A "$agent" "https://crates.io/api/v1/crates/kitchen-math/$version" > /dev/null; then
+            echo "kitchen-math $version is already on crates.io: skipped"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif ! curl -sf -A "$agent" "https://crates.io/api/v1/crates/kitchen-math" > /dev/null; then
+            echo "::warning::kitchen-math is new to crates.io: publish it once by hand from this tag, then add its trusted publisher"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        if: steps.plan.outputs.publish == 'true'
+        id: auth
+      - name: Publish
+        if: steps.plan.outputs.publish == 'true'
+        run: cargo publish --locked -p kitchen-math
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+  github-release:
+    name: GitHub release
+    needs: publish-crates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # CHANGELOG.md is the one source: this version's section ("## [0.0.2] - date") is the notes
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" 'index($0, "## [" v "]") == 1 { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md > release-notes.md
+          test -s release-notes.md || { echo "CHANGELOG.md has no section for ${GITHUB_REF_NAME#v}"; exit 1; }
+          cat >> release-notes.md <<'NOTES'
+
+          ## Install
+
+          `cargo add kitchen-math` (crates.io), or from this tag:
+          `kitchen-math = { git = "https://github.com/neuro-kitchen/kitchen-math", tag = "<this tag>" }`.
+          NOTES
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --verify-tag --notes-file release-notes.md

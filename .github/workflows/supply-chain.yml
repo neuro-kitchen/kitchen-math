@@ -1,0 +1,38 @@
+# Supply-chain checks with cargo-deny (deny.toml): no dependency with a known vulnerability
+# (RustSec), none yanked, only allowed licences, crates.io as the only source. Runs on every pull
+# request and push to main and the version branches, and weekly: new advisories appear without
+# any change here.
+name: supply-chain
+
+on:
+  push:
+    branches: [main, "versions/**"]
+  pull_request:
+  schedule:
+    # Mondays 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supply-chain-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cargo-deny:
+    name: cargo-deny (${{ matrix.checks }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Advisories apart, so a new advisory does not hide licence or source results
+        checks: [advisories, bans licenses sources]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Skipped until the branch has a Cargo workspace
+      - if: hashFiles('Cargo.lock') != ''
+        uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+        with:
+          command: check ${{ matrix.checks }}
