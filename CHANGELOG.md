@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.0.2] - unreleased
+
+### Added
+- `stats::describe` (no GPU): quantiles and box numbers, mean and SD, `sorted_finite`,
+  `bin_counts`, the ECDF, Gaussian kernel densities (1-D and 2-D) and Silverman's and Scott's
+  bandwidths, moved from kitchen-plot and garnish so every app has one copy. Tested against R and
+  NumPy / SciPy.
+
+### Changed
+- `stats::host` is now `stats::describe`; `stats::host` stays as an alias for one version.
+
 ## [0.0.1] - 2026-12-02
 
 ### Added

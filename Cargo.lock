@@ -2314,7 +2314,7 @@ dependencies = [
 
 [[package]]
 name = "kitchen-math"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "cubecl",
  "cubek-fft",
@@ -2331,7 +2331,7 @@ dependencies = [
 
 [[package]]
 name = "kitchen-math-benchmarks"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "kitchen-compute",
  "kitchen-math",

@@ -1,6 +1,6 @@
 //! The general math of the neuro-kitchen projects, written once in CubeCL on kitchen-compute.
 //!
-//! - [`stats`]: moments, histograms, percentiles, noise estimators; [`stats::host`] needs no GPU.
+//! - [`stats`]: moments, histograms, percentiles, noise estimators; [`stats::describe`] needs no GPU.
 //! - [`linalg`]: matrix products, covariance, eigen, Cholesky, PCA, PPCA, ICA, SVD, sparse
 //!   operators, whitening, similarity.
 //! - [`cluster`]: k-means, E-Means, GMM, HDBSCAN, density peaks, KDE merging, bipartite graphs.
@@ -12,7 +12,7 @@
 //! are structs with `Default`, and operations with variants take a selector ([`way`]) whose
 //! `Auto` follows measurements. The older `execute_*` / `cluster_*` functions stay for one version.
 //!
-//! Everything but [`error`] and [`stats::host`] needs the `device` feature (or a backend:
+//! Everything but [`error`] and [`stats::describe`] needs the `device` feature (or a backend:
 //! `wgpu`, `cuda`, `hip`, `cpu`).
 
 // `!(x > 0.0)` is deliberate: it is also true for NaN. Numerical loops index several arrays by the
