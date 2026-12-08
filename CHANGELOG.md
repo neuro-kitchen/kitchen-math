@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.0.2] - unreleased
+## [0.0.2] - 2026-12-08
 
 ### Added
 - `stats::describe` (no GPU): quantiles and box numbers, mean and SD, `sorted_finite`,
