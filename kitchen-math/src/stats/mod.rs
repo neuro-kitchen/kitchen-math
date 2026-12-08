@@ -1,8 +1,12 @@
-//! Statistics. [`host`] works on plain `f64` slices without a GPU; with the `device` feature:
+//! Statistics. [`describe`] works on plain `f64` slices without a GPU; with the `device` feature:
 //! per-row mean, standard deviation, MAD and noise on the device, percentiles and histograms,
 //! running moments and the binomial tail.
 
-pub mod host;
+pub mod describe;
+
+/// The old name of [`describe`], kept for one version (0.0.1's `stats::host`).
+#[doc(hidden)]
+pub use describe as host;
 
 #[cfg(feature = "device")]
 mod api;
