@@ -29,6 +29,22 @@ thiserror = "2.0.21"
 tracing = "0.1.44"
 web-time = "1.1.0"
 
+# The shared profile of every neuro-kitchen repository (cargo vb | vt | vc): optimized
+# dependencies, checked own code, incremental; one kache fingerprint for builds and tests
+[profile.validate]
+inherits = "release"
+opt-level = 1
+codegen-units = 256
+incremental = true
+debug-assertions = true
+overflow-checks = true
+debug = "line-tables-only"
+
+[profile.validate.package."*"]
+opt-level = 3
+debug-assertions = false
+overflow-checks = false
+
 [profile.dev]
 debug = "line-tables-only"
 # Our crates lightly optimized, dependencies fully (compiled once, cached); as dsp-kitchen
