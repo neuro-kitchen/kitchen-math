@@ -44,8 +44,8 @@ filters and morphology in lucem, plots in lienzo, tests in garnish.
 
 ```toml
 [dependencies]
-kitchen-math = "0.0.2"                                           # stats::describe only, no CubeCL
-# kitchen-math = { version = "0.0.2", features = ["wgpu", "cpu"] }  # the device operations
+kitchen-math = "0.0.3"                                           # stats::describe only, no CubeCL
+# kitchen-math = { version = "0.0.3", features = ["wgpu", "cpu"] }  # the device operations
 ```
 
 | Feature | Runtime |

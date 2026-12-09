@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.3] - 2026-12-09
+
+### Changed
+- A README for newcomers (what it holds, how to add it, the GPU features); the axes page checked
+  against the code.
+- serde 1.0.230: 1.0.229 was yanked.
+
 ## [0.0.2] - 2026-12-08
 
 ### Added
