@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.4] - 2026-12-10
+
+### Changed
+- kitchen-compute 0.0.3: on a machine without a GPU adapter (none, or only a software
+  rasterizer), the wgpu backend steps aside and the CPU backend runs.
+
 ## [0.0.3] - 2026-12-09
 
 ### Changed

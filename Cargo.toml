@@ -8,7 +8,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.0.3"
+version = "0.0.4"
 edition = "2024"
 rust-version = "1.95"
 authors = ["jesusdpa1"]
@@ -21,7 +21,7 @@ cubecl = { version = "0.11.4", default-features = false, features = ["std", "std
 cubek-matmul = "0.3.1"
 cubek-fft = "0.3.1"
 cubek-std = "0.3.1"
-kitchen-compute = { git = "https://github.com/neuro-kitchen/kitchen-compute", tag = "v0.0.2", version = "0.0.2", default-features = false }
+kitchen-compute = { git = "https://github.com/neuro-kitchen/kitchen-compute", tag = "v0.0.3", version = "0.0.3", default-features = false }
 num-complex = "0.4.6"
 num-traits = "0.2.19"
 serde = { version = "1.0.229", features = ["derive"] }

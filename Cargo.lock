@@ -2344,10 +2344,11 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
 name = "kitchen-compute"
-version = "0.0.2"
-source = "git+https://github.com/neuro-kitchen/kitchen-compute?tag=v0.0.2#f034720d1a457c068dce81cb22e7a82351c17816"
+version = "0.0.3"
+source = "git+https://github.com/neuro-kitchen/kitchen-compute?tag=v0.0.3#32ab04df603d55470d040bffd6aadd005e72d356"
 dependencies = [
  "cubecl",
+ "cubecl-runtime",
  "cudarc",
  "serde",
  "thiserror 2.0.21",
@@ -2357,7 +2358,7 @@ dependencies = [
 
 [[package]]
 name = "kitchen-math"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "cubecl",
  "cubek-fft",
@@ -2374,7 +2375,7 @@ dependencies = [
 
 [[package]]
 name = "kitchen-math-benchmarks"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "kitchen-compute",
  "kitchen-math",
